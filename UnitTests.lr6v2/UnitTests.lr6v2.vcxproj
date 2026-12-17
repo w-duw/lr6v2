@@ -1,0 +1,50 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Project DefaultTargets="Build" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+<ItemGroup Label="ProjectConfigurations">
+<ProjectConfiguration Include="Debug|Win32"><Configuration>Debug</Configuration><Platform>Win32</Platform></ProjectConfiguration>
+<ProjectConfiguration Include="Release|Win32"><Configuration>Release</Configuration><Platform>Win32</Platform></ProjectConfiguration>
+<ProjectConfiguration Include="Debug|x64"><Configuration>Debug</Configuration><Platform>x64</Platform></ProjectConfiguration>
+<ProjectConfiguration Include="Release|x64"><Configuration>Release</Configuration><Platform>x64</Platform></ProjectConfiguration>
+</ItemGroup>
+<PropertyGroup Label="Globals">
+<VCProjectVersion>18.0</VCProjectVersion>
+<ProjectGuid>{5302246A-E297-4F63-B85C-374EC850DDE7}</ProjectGuid>
+<Keyword>Win32Proj</Keyword>
+<RootNamespace>UnitTestslr6v2</RootNamespace>
+<WindowsTargetPlatformVersion>10.0</WindowsTargetPlatformVersion>
+<ProjectSubType>NativeUnitTestProject</ProjectSubType>
+</PropertyGroup>
+<Import Project="$(VCTargetsPath)\Microsoft.Cpp.Default.props" />
+<PropertyGroup Label="Configuration">
+<ConfigurationType>DynamicLibrary</ConfigurationType>
+<PlatformToolset>v145</PlatformToolset>
+<CharacterSet>Unicode</CharacterSet>
+<UseOfMfc>false</UseOfMfc>
+</PropertyGroup>
+<PropertyGroup Condition="'$(Configuration)'=='Debug'" Label="Configuration">
+<UseDebugLibraries>true</UseDebugLibraries>
+</PropertyGroup>
+<Import Project="$(VCTargetsPath)\Microsoft.Cpp.props" />
+<ItemDefinitionGroup>
+<ClCompile>
+<PrecompiledHeader>Use</PrecompiledHeader>
+<PrecompiledHeaderFile>pch.h</PrecompiledHeaderFile>
+<WarningLevel>Level3</WarningLevel>
+<SDLCheck>true</SDLCheck>
+<LanguageStandard>stdcpp20</LanguageStandard>
+<AdditionalIncludeDirectories>$(VCInstallDir)UnitTest\include;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+<UseFullPaths>true</UseFullPaths>
+</ClCompile>
+<Link>
+<SubSystem>Windows</SubSystem>
+<GenerateDebugInformation>true</GenerateDebugInformation>
+<AdditionalLibraryDirectories>$(VCInstallDir)UnitTest\lib;%(AdditionalLibraryDirectories)</AdditionalLibraryDirectories>
+</Link>
+</ItemDefinitionGroup>
+<ItemGroup>
+<ClCompile Include="pch.cpp"><PrecompiledHeader>Create</PrecompiledHeader></ClCompile>
+<ClCompile Include="UnitTests.lr6v2.cpp" />
+<ClInclude Include="pch.h" />
+</ItemGroup>
+<Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />
+</Project>
